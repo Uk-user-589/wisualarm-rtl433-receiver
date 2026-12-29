@@ -1,0 +1,23 @@
+# Optional example only: a diagnostic log/notification, NOT a smoke alarm alert.
+# Adjust the topic to your own receiver.
+alias: Wisu RF activity observation
+description: Records an unverified RF activity group for diagnostic review.
+triggers:
+  - trigger: mqtt
+    topic: wisu/receiver/v1/groups
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.payload_json is defined and
+         trigger.payload_json.observation | default('') == 'rf_activity_group' and
+         trigger.payload_json.integrity | default('') == 'unverified' }}
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: wisu_rf_activity_diagnostic
+      title: Wisu RF activity (unverified)
+      message: >-
+        {{ trigger.payload_json.summary | default("Unverified RF activity group") }}.
+        This is not an alarm condition or safety warning.
+mode: queued
+max: 5
