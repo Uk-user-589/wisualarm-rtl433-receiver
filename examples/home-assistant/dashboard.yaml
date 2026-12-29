@@ -1,0 +1,16 @@
+# Optional manual card. Replace entity IDs with the ones HA actually assigned.
+type: entities
+title: Wisu RF diagnostics
+show_header_toggle: false
+entities:
+  - binary_sensor.wisu_rf_receiver_mqtt_connectivity
+  - binary_sensor.wisu_rf_receiver_receiver_statistics_fresh
+  - sensor.wisu_rf_receiver_last_observation_received
+  - sensor.wisu_rf_receiver_last_rf_signal_description
+  - sensor.wisu_rf_receiver_last_observed_pattern
+  - sensor.wisu_rf_receiver_frame_format
+  - sensor.wisu_rf_receiver_integrity_status
+  - sensor.wisu_rf_receiver_receiver_path
+  - sensor.wisu_rf_receiver_last_rf_activity_group
+  - sensor.wisu_rf_receiver_last_rf_activity_group_size
+  - sensor.wisu_rf_receiver_last_rf_activity_summary

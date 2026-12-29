@@ -1,0 +1,50 @@
+services:
+  receiver:
+    build: .
+    image: wisu-rtl433:local
+    restart: "no"
+    init: true
+    read_only: true
+    user: "65532:65532"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 64
+    stop_grace_period: 15s
+    devices:
+      - "${RTL_USB_DEVICE:?set exact USB device path}:${RTL_USB_DEVICE:?set exact USB device path}:rw"
+    environment:
+      WISU_INSTANCE: "${WISU_INSTANCE:-receiver}"
+      WISU_NAME: "${WISU_NAME:-Wisu RF Receiver}"
+      WISU_MQTT_HOST: "${WISU_MQTT_HOST:?set the broker certificate hostname or IP SAN}"
+      WISU_MQTT_PORT: "${WISU_MQTT_PORT:-8883}"
+      WISU_MQTT_USERNAME: "${WISU_MQTT_USERNAME:?set dedicated MQTT username}"
+      WISU_TOPIC: "${WISU_TOPIC:-}"
+      WISU_DISCOVERY: "${WISU_DISCOVERY:-1}"
+      WISU_DISCOVERY_PREFIX: "${WISU_DISCOVERY_PREFIX:-homeassistant}"
+      WISU_RX_PROFILE: "${WISU_RX_PROFILE:-matched-tones-v1}"
+      WISU_SIGNAL_LABELS: "${WISU_SIGNAL_LABELS:-unclassified}"
+      WISU_TIMESTAMP_ENTITY: "${WISU_TIMESTAMP_ENTITY:-0}"
+      WISU_LOG_LEVEL: "${WISU_LOG_LEVEL:-INFO}"
+      WISU_LOG_FORMAT: "${WISU_LOG_FORMAT:-text}"
+      WISU_GAIN: "${WISU_GAIN:-29.7}"
+    volumes:
+      - type: bind
+        source: "${WISU_LOCAL_DIR:?set local configuration directory}/profile.txt"
+        target: /run/wisu/profile.txt
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${WISU_LOCAL_DIR:?set local configuration directory}/ca.crt"
+        target: /run/wisu/ca.crt
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${WISU_LOCAL_DIR:?set local configuration directory}/password"
+        target: /run/wisu/password
+        read_only: true
+        bind: {create_host_path: false}
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}

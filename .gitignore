@@ -1,0 +1,26 @@
+# Never commit credentials, local RF evidence, or profile material.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+*.cu8
+*.cs16
+*.wav
+*.iq
+*.jsonl
+*.7z
+*.7z.*
+local/
+captures/
+test-data/
+mqtt/
+build/
+__pycache__/
+
+*.profile
+profile.txt
+password
+*.pyc
