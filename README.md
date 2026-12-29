@@ -2,7 +2,7 @@
 
 Receive wireless activity from interconnected WisuAlarm smoke alarms using an RTL-SDR USB receiver, and display recognised signals in Home Assistant via MQTT.
 
-**Tested setup:** 3 × interconnected WisuAlarm Smoke Alarm WiFi units (model **S05-R8-B**). The receiver observes inter-alarm RF activity, not Wi-Fi traffic.
+**Tested setup:** 3 × interconnected WisuAlarm Smoke Alarm WiFi units (model **S05-R8-B**). The receiver observes inter-alarm RF activity, not Wi-Fi traffic. Analysed and heavily assisted with the help of AI. I am not an RF expert and this is my first project in the space.
 
 [Releases](https://github.com/Uk-user-589/wisualarm-rtl433-receiver/releases) · [Installation](docs/INSTALL.md) · [Signal findings](docs/SIGNAL_FINDINGS.md) · [Contribute](#help-improve-this-project)
 
