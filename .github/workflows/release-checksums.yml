@@ -1,0 +1,27 @@
+name: Attach verified source archive
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+      - name: Verify source inputs
+        run: sha256sum -c SOURCE.sha256
+      - name: Package tracked source and checksum
+        run: bash scripts/package_release.sh "$RUNNER_TEMP/wisu-release"
+      - name: Attach release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload --repo "$GITHUB_REPOSITORY" -- "$TAG" \
+            "$RUNNER_TEMP/wisu-release/wisualarm-rtl433-receiver.tar.gz" \
+            "$RUNNER_TEMP/wisu-release/SHA256SUMS"
