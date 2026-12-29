@@ -10,8 +10,8 @@ need to create a new recognition profile. Clone using your authorized
 GitHub account/SSH key if the repository is private, or HTTPS when public.
 
 ```sh
-git clone https://github.com/Uk-user-589/wisualarm-rtl433.git
-cd wisualarm-rtl433
+git clone https://github.com/Uk-user-589/wisualarm-rtl433-receiver.git
+cd wisualarm-rtl433-receiver
 git rev-parse HEAD
 umask 077
 mkdir -p local

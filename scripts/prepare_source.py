@@ -32,8 +32,8 @@ for name in ("wisu.c", "wisu_profile.h"):
     if target.exists():
         raise SystemExit("Decoder target already exists")
     shutil.copyfile(base / "src" / name, target)
-header.write_text(h.replace(marker, "    DECL(wisu) " + chr(92) + "\n" + marker))
-cmake.write_text(c.replace(cm, cm + "    devices/wisu.c\n"))
+header.write_text("/* Modified for WisuAlarm receiver (decoder registration), 2026-12-29. */\n" + h.replace(marker, "    DECL(wisu) " + chr(92) + "\n" + marker))
+cmake.write_text("# Modified for WisuAlarm receiver (decoder build registration), 2026-12-29.\n" + c.replace(cm, cm + "    devices/wisu.c\n"))
 print("Prepared pinned upstream source and Wisu extensions; no live changes")
 
 import subprocess

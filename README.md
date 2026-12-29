@@ -2,7 +2,7 @@
 
 Receive wireless activity from **WisuAlarm S05-R8-B interconnected smoke alarms** using an RTL-SDR USB receiver, and display recognised signals in Home Assistant via MQTT.
 
-[Experimental preview release](https://github.com/Uk-user-589/wisualarm-rtl433/releases) · [Installation](docs/INSTALL.md) · [Signal findings](docs/SIGNAL_FINDINGS.md) · [Contribute](#help-improve-this-project)
+[Releases](https://github.com/Uk-user-589/wisualarm-rtl433-receiver/releases) · [Installation](docs/INSTALL.md) · [Signal findings](docs/SIGNAL_FINDINGS.md) · [Contribute](#help-improve-this-project)
 
 ## What can it do?
 

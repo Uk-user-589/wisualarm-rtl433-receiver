@@ -15,7 +15,7 @@ s=replace(s,'    int process_frame = 1;','    int wisu_events = 0;\n    int proc
 s=replace(s,'    // age the frame position if there is one','    wisu_events = wisu_rx_feed(cfg, iq_buf, len);\n\n    // age the frame position if there is one')
 if s.count('return d_events;')!=2:raise SystemExit("Unexpected return layout")
 s=s.replace('return d_events;', 'return d_events < 0 ? d_events : d_events + wisu_events;')
-p.write_text(s)
+p.write_text("/* Modified for WisuAlarm receiver (matched-tone reception), 2026-12-29. */\n" + s)
 shutil.copyfile(base/'src/wisu_matched_tones.inc',root/'src/wisu_matched_tones.inc')
 p=root/'src/devices/wisu.c'
 p.write_text(replace(p.read_text(),'"frame_format", "integrity", NULL','"frame_format", "integrity", "receiver_path", NULL'))
