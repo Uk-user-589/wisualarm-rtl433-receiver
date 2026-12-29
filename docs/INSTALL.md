@@ -17,7 +17,7 @@ umask 077
 mkdir -p local
 ```
 
-Use the documented release ref when available. Use a private location
+Use the documented release ref when available. If downloading a published release instead of cloning, download the project archive and its SHA256SUMS file from the same release, then run `sha256sum -c SHA256SUMS` before extracting. The checksum covers the named release asset, not GitHub-generated source archives. Use a private location
 outside SMB shares for the checkout and local configuration. Commands with
 `sudo` assume a non-root Linux administrator; on an Unraid root shell, omit
 `sudo`. Do not change permissions recursively on appdata.
@@ -41,7 +41,6 @@ the profile, broker or SDR):
 
 ```sh
 sha256sum -c SOURCE.sha256
-sha256sum -c PACKAGE.sha256
 docker build -t wisu-rtl433:local .
 # On the Docker host, create a private capture directory writable by the receiver UID.
 sudo install -d -m 0700 -o 65532 -g 65532 local/captures
@@ -72,7 +71,6 @@ to enable the historical context descriptions. `WISU_TIMESTAMP_ENTITY=0`,
 
 ```sh
 sha256sum -c SOURCE.sha256
-sha256sum -c PACKAGE.sha256
 docker compose build
 docker run --rm --network none --read-only --cap-drop ALL \
     --security-opt no-new-privileges:true \
@@ -131,7 +129,7 @@ never overwrite the existing configuration with examples.
 # In the working installation, while the old observer is still running:
 docker image tag wisu-rtl433:local wisu-rtl433:rollback
 # In the new checkout, with your private .env and local directory prepared:
-sha256sum -c PACKAGE.sha256
+sha256sum -c SOURCE.sha256
 docker compose build
 ```
 

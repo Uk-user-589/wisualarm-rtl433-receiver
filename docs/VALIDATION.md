@@ -6,11 +6,12 @@ Run from the repository root:
 
 ```sh
 sha256sum -c SOURCE.sha256
-sha256sum -c PACKAGE.sha256
 python3 scripts/run_tests.py
 ```
 
 The suite tests canonical local profile import/validation in both Python and C, exact synthetic fingerprint matches in the actual C decoder with a synthetic bitbuffer, negative cases (modified bytes, missing trailer and preamble, absent/invalid profile), an offline synthetic FSK candidate scan (requires NumPy), event allowlisting, discovery schema basics, bounded grouping policies, and real local TLS handshakes (correct DNS and IP SAN pass; incorrect DNS and unrelated CA fail). The decoder harness stubs output; it does not test a full rtl_433 stream. The TLS test exercises the exact Python SSL context factory but not Paho, Mosquitto or the receiver container. The optional real broker test below closes part of that gap.
+
+For a Git checkout, Git tracks the integrity of committed files; SOURCE.sha256 verifies the pinned build inputs. For a published release, verify the named archive against its SHA256SUMS file before extracting. The release-package script archives tracked files only, excluding private local data.
 
 ## Native build and offline replay
 

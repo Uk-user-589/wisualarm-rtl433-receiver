@@ -13,7 +13,8 @@ jobs:
       - name: Verify inputs
         run: |
           sha256sum -c SOURCE.sha256
-          sha256sum -c PACKAGE.sha256
+      - name: Verify release archive packaging
+        run: bash scripts/package_release.sh "$RUNNER_TEMP/wisu-release-check"
       - name: Install test dependencies
         run: |
           sudo apt-get update

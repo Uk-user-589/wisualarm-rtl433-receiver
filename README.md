@@ -122,7 +122,7 @@ See [installation and rollback](docs/INSTALL.md) for the complete walkthrough.
 
 ## Help improve this project
 
-Owners of these alarms, SDR enthusiasts, Home Assistant users and developers are welcome to contribute. Even a report that the receiver does **not** recognise your alarms is useful.
+Owners of these alarms, SDR enthusiasts, Home Assistant users and developers are welcome to contribute. Even a report that the receiver does **not** recognise your alarms is useful. [Open an issue](https://github.com/Uk-user-589/wisualarm-rtl433-receiver/issues/new/choose) to report compatibility, contribute RF research or ask for help.
 
 We would particularly welcome independent compatibility reports, evidence of periodic idle transmissions, better understanding of pairing and test patterns, protocol integrity research, installation improvements and documentation corrections.
 
@@ -144,7 +144,8 @@ See [contribution guidance](CONTRIBUTING.md) for what to include and how to prot
 
 | File or directory | Purpose |
 |---|---|
-| [.github/workflows/](.github/workflows/) | Automated build and validation |
+| [.github/workflows/](.github/workflows/) | Automated build, validation and release checksums |
+| [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) | Issue templates for contributors |
 | [docs/](docs/) | Installation guides and RF findings |
 | [examples/home-assistant/](examples/home-assistant/) | Home Assistant integration examples |
 | [receiver/](receiver/) | MQTT bridge and profile handling |
@@ -158,7 +159,6 @@ See [contribution guidance](CONTRIBUTING.md) for what to include and how to prot
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidelines |
 | [Dockerfile](Dockerfile) | Receiver container build |
 | [LICENSE](LICENSE) | GPLv2 licence |
-| [PACKAGE.sha256](PACKAGE.sha256) | Package integrity checksums |
 | [PROFILE.md](PROFILE.md) | RF recognition profile guide |
 | [README.md](README.md) | Project overview |
 | [SECURITY.md](SECURITY.md) | Security and privacy guidance |
