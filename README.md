@@ -1,4 +1,4 @@
-# WisuAlarm rtl_433
+# WisuAlarm rtl_433 Receiver
 
 Receive wireless activity from **WisuAlarm S05-R8-B interconnected smoke alarms** using an RTL-SDR USB receiver, and display recognised signals in Home Assistant via MQTT.
 
