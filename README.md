@@ -1,6 +1,8 @@
 # WisuAlarm rtl_433 Receiver
 
-Receive wireless activity from **WisuAlarm S05-R8-B interconnected smoke alarms** using an RTL-SDR USB receiver, and display recognised signals in Home Assistant via MQTT.
+Receive wireless activity from interconnected WisuAlarm smoke alarms using an RTL-SDR USB receiver, and display recognised signals in Home Assistant via MQTT.
+
+**Tested setup:** 3 × interconnected WisuAlarm Smoke Alarm WiFi units (model **S05-R8-B**). The receiver observes inter-alarm RF activity, not Wi-Fi traffic.
 
 [Releases](https://github.com/Uk-user-589/wisualarm-rtl433-receiver/releases) · [Installation](docs/INSTALL.md) · [Signal findings](docs/SIGNAL_FINDINGS.md) · [Contribute](#help-improve-this-project)
 
@@ -137,6 +139,31 @@ See [contribution guidance](CONTRIBUTING.md) for what to include and how to prot
 | [Validation](docs/VALIDATION.md) | Build, source checksums, tests and replay |
 | [Security](SECURITY.md) | Security and privacy considerations |
 | [Contributing](CONTRIBUTING.md) | Compatibility reports and research contributions |
+
+## Repository structure
+
+| File or directory | Purpose |
+|---|---|
+| [.github/workflows/](.github/workflows/) | Automated build and validation |
+| [docs/](docs/) | Installation guides and RF findings |
+| [examples/home-assistant/](examples/home-assistant/) | Home Assistant integration examples |
+| [receiver/](receiver/) | MQTT bridge and profile handling |
+| [scripts/](scripts/) | Build and RF analysis tools |
+| [src/](src/) | WisuAlarm RF recognition code |
+| [tests/](tests/) | Automated regression tests |
+| [upstream/](upstream/) | Pinned rtl_433 source |
+| [.dockerignore](.dockerignore) | Docker build exclusions |
+| [.env.example](.env.example) | Example receiver configuration |
+| [.gitignore](.gitignore) | Git exclusions |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidelines |
+| [Dockerfile](Dockerfile) | Receiver container build |
+| [LICENSE](LICENSE) | GPLv2 licence |
+| [PACKAGE.sha256](PACKAGE.sha256) | Package integrity checksums |
+| [PROFILE.md](PROFILE.md) | RF recognition profile guide |
+| [README.md](README.md) | Project overview |
+| [SECURITY.md](SECURITY.md) | Security and privacy guidance |
+| [SOURCE.sha256](SOURCE.sha256) | Source integrity checksums |
+| [compose.yaml](compose.yaml) | Docker Compose deployment |
 
 ## Credits and license
 
