@@ -4,14 +4,20 @@ Receive wireless activity from **WisuAlarm S05-R8-B interconnected smoke alarms*
 
 [Releases](https://github.com/Uk-user-589/wisualarm-rtl433-receiver/releases) · [Installation](docs/INSTALL.md) · [Signal findings](docs/SIGNAL_FINDINGS.md) · [Contribute](#help-improve-this-project)
 
+**Important:** This is a receive-only experimental observer, not a certified fire warning system. It cannot reliably distinguish smoke from a manual test or determine whether an alarm is safe, healthy or cleared. Keep your physical alarms working independently.
+
+<p align="center">
+  <img src="docs/images/mqtt-integration.webp" alt="Home Assistant MQTT receiver device, sensors and diagnostics" width="750">
+</p>
+
+*Home Assistant MQTT integration showing historically observed RF activity, grouped observations and receiver diagnostics.*
+
 ## What can it do?
 
 - Recognise RF patterns observed during interconnected alarm sounding, manual tests, sensor-triggered sounding and some pairing activities.
 - Present human-readable descriptions of historically observed signals and group repeated RF observations.
 - Automatically discover diagnostic entities in Home Assistant.
 - Run in Docker with encrypted, authenticated MQTT and low-noise logging.
-
-**Important:** This is a receive-only experimental observer, not a certified fire warning system. It cannot reliably distinguish smoke from a manual test or determine whether an alarm is safe, healthy or cleared. Keep your physical alarms working independently.
 
 ## How it works
 
@@ -72,6 +78,12 @@ With the original reference numbering enabled, a grouped log might look like:
 
 Illustrative output based on historical activity; not a current log.
 
+<p align="center">
+  <img src="docs/images/rf-activity-history.webp" alt="Historical RF activity summary showing 78 recognised RF windows" width="550">
+</p>
+
+*Historical interconnected alarm test showing a group of 78 recognised RF windows, classified as alarm/test-associated activity (unverified).*
+
 | Example dashboard entity | Example value |
 |---|---|
 | MQTT Connectivity | Connected |
@@ -80,7 +92,7 @@ Illustrative output based on historical activity; not a current log.
 | Last RF Activity Group Size | 78 |
 | Integrity Status | Unverified |
 
-The dashboard values are illustrative, not a screenshot. A stable software-health sensor avoids recording a new timestamp every 15 seconds by default. Individual JSON observations remain available for diagnostics. See the [Home Assistant guide](docs/HOME_ASSISTANT.md), [dashboard example](examples/home-assistant/dashboard.yaml) and [diagnostic notification example](examples/home-assistant/activity-automation.yaml).
+The table contains illustrative dashboard values; the screenshots above are historical examples from the original installation. A stable software-health sensor avoids recording a new timestamp every 15 seconds by default. Individual JSON observations remain available for diagnostics. See the [Home Assistant guide](docs/HOME_ASSISTANT.md), [dashboard example](examples/home-assistant/dashboard.yaml) and [diagnostic notification example](examples/home-assistant/activity-automation.yaml).
 
 ## Getting started
 
